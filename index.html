@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tercera Iglesia Bautista - Santiago de Cuba</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #c9a227;
+            --accent-light: #ecc94b;
+            --text: #2d3748;
+            --text-light: #718096;
+            --bg: #f7fafc;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 54, 93, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-lg);
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.75rem;
+            color: var(--accent);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 0.75rem;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 300;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(26,54,93,0.9) 0%, rgba(44,82,130,0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1548625149-fc4a29cf7092?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--accent-light);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-verse {
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            border-left: 3px solid var(--accent);
+            padding-left: 1.5rem;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+            border-color: var(--white);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--white);
+            opacity: 0.7;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 1rem auto;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--accent);
+            font-size: 1.75rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .service-time {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(to right, var(--primary) 50%, var(--bg) 50%);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content {
+            color: var(--white);
+            padding-right: 2rem;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Events Section */
+        .events {
+            background: var(--bg);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .event-date {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .event-day {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+            line-height: 1;
+        }
+
+        .event-month {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .event-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .event-meta i {
+            color: var(--accent);
+        }
+
+        /* Sermons Section */
+        .sermons {
+            background: var(--white);
+        }
+
+        .sermon-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sermon-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg);
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .sermon-item:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .sermon-item:hover .sermon-title {
+            color: var(--white);
+        }
+
+        .sermon-item:hover .sermon-meta {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .sermon-play {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .sermon-item:hover .sermon-play {
+            transform: scale(1.1);
+        }
+
+        .sermon-info {
+            flex: 1;
+        }
+
+        .sermon-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .sermon-meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .sermon-duration {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--bg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,54,93,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay p {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+        }
+
+        .contact .section-header h2,
+        .contact .section-header p {
+            color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.25rem;
+            color: var(--accent);
+            margin-top: 0.25rem;
+        }
+
+        .contact-item div strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item div p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .map-container {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            height: 400px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Prayer Request Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        .modal-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: rgba(255,255,255,0.7);
+            padding: 3rem 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-text {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .about {
+                background: var(--primary);
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                padding-right: 0;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Offline indicator */
+        .offline-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #e53e3e;
+            color: white;
+            text-align: center;
+            padding: 0.75rem;
+            font-size: 0.9rem;
+            z-index: 3000;
+            display: none;
+        }
+
+        .offline-banner.show {
+            display: block;
+        }
+
+        /* Loading skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e0 50%, #e2e8f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-cross"></i>
+                <div class="logo-text">
+                    Tercera Iglesia Bautista
+                    <span>Santiago de Cuba</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#cultos">Cultos</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#eventos">Eventos</a></li>
+                <li><a href="#sermones">Sermones</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">Est. 1948</div>
+            <h1>Tercera Iglesia <span>Bautista</span></h1>
+            <p class="hero-subtitle">Santiago de Cuba, Cuba</p>
+            <div class="hero-verse">
+                "Porque donde están dos o tres congregados en mi nombre, allí estoy yo en medio de ellos."
+                <br>— Mateo 18:20
+            </div>
+            <div class="btn-group">
+                <a href="#cultos" class="btn btn-primary">
+                    <i class="fas fa-clock"></i> Horarios de Culto
+                </a>
+                <button class="btn btn-outline" id="prayerBtn">
+                    <i class="fas fa-praying-hands"></i> Petición de Oración
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down fa-2x"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="cultos">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Horarios de Culto</h2>
+                <div class="divider"></div>
+                <p>Te invitamos a congregarte con nosotros</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Culto Dominical</h3>
+                    <p>Celebración principal de la iglesia con alabanza, adoración y predicación de la Palabra de Dios.</p>
+                    <span class="service-time">Domingos 10:00 AM</span>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>Culto de Oración</h3>
+                    <p>Noche dedicada a la oración congregacional, intercesión y estudio bíblico.</p>
+                    <span class="service-time">Miércoles 7:00 PM</span>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Escuela Dominical</h3>
+                    <p>Estudio bíblico por grupos de edad: niños, jóvenes y adultos.</p>
+                    <span class="service-time">Domingos 9:00 AM</span>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Reunión de Jóvenes</h3>
+                    <p>Encuentro semanal de la juventud para edificación, alabanza y comunión.</p>
+                    <span class="service-time">Sábados 5:00 PM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="nosotros">
+        <div class="container about-container">
+            <div class="about-content reveal">
+                <h2>Nuestra Historia</h2>
+                <p>La Tercera Iglesia Bautista de Santiago de Cuba fue fundada en 1948 con la visión de llevar el Evangelio a cada rincón de nuestra ciudad. Por más de 75 años, hemos sido un faro de esperanza en el corazón de Santiago.</p>
+                <p>Nuestra misión es glorificar a Dios mediante la adoración, la comunión de los santos, el discipulado y el servicio a nuestra comunidad, siguiendo el mandato de nuestro Señor Jesucristo.</p>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">75+</span>
+                        <span class="stat-label">Años de Historia</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">200+</span>
+                        <span class="stat-label">Miembros</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Ministerios</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image reveal">
+                <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior de la iglesia">
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="eventos">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Próximos Eventos</h2>
+                <div class="divider"></div>
+                <p>No te pierdas nuestras actividades especiales</p>
+            </div>
+            <div class="events-grid">
+                <div class="event-card reveal" style="display: flex;">
+                    <div class="event-date">
+                        <span class="event-day">15</span>
+                        <span class="event-month">Mayo</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>Conferencia de Jóvenes</h3>
+                        <p>"Encendidos para Cristo" - Un fin de semana de adoración, enseñanza y comunión para jóvenes de toda la región.</p>
+                        <div class="event-meta">
+                            <span><i class="fas fa-clock"></i> 6:00 PM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Salón Principal</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card reveal" style="display: flex;">
+                    <div class="event-date">
+                        <span class="event-day">22</span>
+                        <span class="event-month">Mayo</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>Bautismos</h3>
+                        <p>Ceremonia de bautismo por inmersión. Celebramos juntos la nueva vida en Cristo de nuestros hermanos.</p>
+                        <div class="event-meta">
+                            <span><i class="fas fa-clock"></i> 10:00 AM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Pileta Bautismal</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card reveal" style="display: flex;">
+                    <div class="event-date">
+                        <span class="event-day">29</span>
+                        <span class="event-month">Mayo</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>Cena del Señor</h3>
+                        <p>Celebración de la Santa Cena. Recordemos juntos el sacrificio de nuestro Salvador.</p>
+                        <div class="event-meta">
+                            <span><i class="fas fa-clock"></i> 10:00 AM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Templo Principal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sermons Section -->
+    <section class="sermons" id="sermones">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Sermones Recientes</h2>
+                <div class="divider"></div>
+                <p>Escucha la Palabra de Dios donde quiera que estés</p>
+            </div>
+            <div class="sermon-list">
+                <div class="sermon-item reveal" onclick="playSermon(this)">
+                    <div class="sermon-play">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="sermon-info">
+                        <h4 class="sermon-title">La Fe que Sobrevive a la Prueba</h4>
+                        <p class="sermon-meta">Santiago 1:2-4 • Rev. Carlos Martínez • 30 Abril 2026</p>
+                    </div>
+                    <span class="sermon-duration">42:15</span>
+                </div>
+                <div class="sermon-item reveal" onclick="playSermon(this)">
+                    <div class="sermon-play">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="sermon-info">
+                        <h4 class="sermon-title">Andando en el Espíritu</h4>
+                        <p class="sermon-meta">Gálatas 5:16-25 • Rev. Carlos Martínez • 23 Abril 2026</p>
+                    </div>
+                    <span class="sermon-duration">38:30</span>
+                </div>
+                <div class="sermon-item reveal" onclick="playSermon(this)">
+                    <div class="sermon-play">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="sermon-info">
+                        <h4 class="sermon-title">El Amor que Nunca Falla</h4>
+                        <p class="sermon-meta">1 Corintios 13 • Rev. Carlos Martínez • 16 Abril 2026</p>
+                    </div>
+                    <span class="sermon-duration">45:00</span>
+                </div>
+                <div class="sermon-item reveal" onclick="playSermon(this)">
+                    <div class="sermon-play">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="sermon-info">
+                        <h4 class="sermon-title">Misericordia y Verdad</h4>
+                        <p class="sermon-meta">Salmo 25 • Rev. Carlos Martínez • 9 Abril 2026</p>
+                    </div>
+                    <span class="sermon-duration">40:20</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Galería</h2>
+                <div class="divider"></div>
+                <p>Momentos de nuestra congregación</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Alabanza">
+                    <div class="gallery-overlay">
+                        <p><i class="fas fa-music"></i> Tiempo de Alabanza</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Jóvenes">
+                    <div class="gallery-overlay">
+                        <p><i class="fas fa-users"></i> Ministerio Juvenil</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Estudio Bíblico">
+                    <div class="gallery-overlay">
+                        <p><i class="fas fa-book"></i> Estudio Bíblico</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1548625149-fc4a29cf7092?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Templo">
+                    <div class="gallery-overlay">
+                        <p><i class="fas fa-church"></i> Nuestro Templo</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1478147427282-58a87a120781?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bautismo">
+                    <div class="gallery-overlay">
+                        <p><i class="fas fa-water"></i> Ceremonia de Bautismo</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Comunidad">
+                    <div class="gallery-overlay">
+                        <p><i class="fas fa-heart"></i> Tiempo de Comunión</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Contáctanos</h2>
+                <div class="divider" style="background: var(--accent);"></div>
+                <p style="color: rgba(255,255,255,0.9);">Estamos aquí para servirte</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Dirección</strong>
+                            <p>Calle Heredia #456, entre San Basilio y San Félix<br>Santiago de Cuba, Cuba</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Teléfono</strong>
+                            <p>+53 22 64 1234</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Correo Electrónico</strong>
+                            <p>terceraib@santiago.cu</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Horario de Atención</strong>
+                            <p>Lunes a Viernes: 9:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+                <div class="map-container reveal">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.0!2d-75.8233!3d20.0167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDAxJzAwLjAiTiA3NcKwNDknMjMuOSJX!5e0!3m2!1ses!2scu!4v1600000000000!5m2!1ses!2scu" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Tercera Iglesia <span>Bautista</span></div>
+            <p class="footer-text">
+                "Y conoceréis la verdad, y la verdad os hará libres."<br>
+                Juan 8:32
+            </p>
+            <div class="footer-bottom">
+                <p>© 2026 Tercera Iglesia Bautista de Santiago de Cuba. Todos los derechos reservados.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+                    Hecho con <i class="fas fa-heart" style="color: #e53e3e;"></i> para la gloria de Dios
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Prayer Request Modal -->
+    <div class="modal-overlay" id="prayerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-praying-hands"></i> Petición de Oración</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="prayerForm">
+                    <div class="form-group">
+                        <label for="prayerName">Nombre</label>
+                        <input type="text" id="prayerName" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prayerEmail">Correo o Teléfono</label>
+                        <input type="text" id="prayerEmail" placeholder="Para contactarte (opcional)">
+                    </div>
+                    <div class="form-group">
+                        <label for="prayerType">Tipo de Petición</label>
+                        <select id="prayerType" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="salud">Salud</option>
+                            <option value="familia">Familia</option>
+                            <option value="finanzas">Finanzas</option>
+                            <option value="trabajo">Trabajo/Estudios</option>
+                            <option value="espiritual">Crecimiento Espiritual</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prayerText">Tu Petición</label>
+                        <textarea id="prayerText" placeholder="Escribe aquí tu petición de oración..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Enviar Petición
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offline Banner -->
+    <div class="offline-banner" id="offlineBanner">
+        <i class="fas fa-wifi"></i> Parece que no tienes conexión a Internet. Algunas funciones pueden no estar disponibles.
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Check on load
+
+        // Prayer Modal
+        const prayerBtn = document.getElementById('prayerBtn');
+        const prayerModal = document.getElementById('prayerModal');
+        const modalClose = document.getElementById('modalClose');
+
+        prayerBtn.addEventListener('click', () => {
+            prayerModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        modalClose.addEventListener('click', () => {
+            prayerModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        prayerModal.addEventListener('click', (e) => {
+            if (e.target === prayerModal) {
+                prayerModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Prayer Form
+        const prayerForm = document.getElementById('prayerForm');
+        prayerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('prayerName').value;
+            const type = document.getElementById('prayerType').value;
+            const text = document.getElementById('prayerText').value;
+            
+            // Store in localStorage (works offline)
+            const prayers = JSON.parse(localStorage.getItem('prayers') || '[]');
+            prayers.push({
+                name,
+                type,
+                text,
+                date: new Date().toISOString(),
+                status: 'pending'
+            });
+            localStorage.setItem('prayers', JSON.stringify(prayers));
+            
+            // Show success message
+            alert(`¡Gracias ${name}! Tu petición de oración ha sido recibida. Nuestro equipo de intercesión estará orando por ti.`);
+            
+            prayerForm.reset();
+            prayerModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Sermon Player Simulation
+        function playSermon(element) {
+            const title = element.querySelector('.sermon-title').textContent;
+            const playIcon = element.querySelector('.sermon-play i');
+            
+            // Reset all other sermons
+            document.querySelectorAll('.sermon-item').forEach(item => {
+                if (item !== element) {
+                    item.querySelector('.sermon-play i').className = 'fas fa-play';
+                }
+            });
+            
+            // Toggle play/pause
+            if (playIcon.classList.contains('fa-play')) {
+                playIcon.className = 'fas fa-pause';
+                // In a real app, this would play audio
+                console.log(`Reproduciendo: ${title}`);
+            } else {
+                playIcon.className = 'fas fa-play';
+            }
+        }
+
+        // Offline Detection
+        const offlineBanner = document.getElementById('offlineBanner');
+        
+        window.addEventListener('online', () => {
+            offlineBanner.classList.remove('show');
+        });
+        
+        window.addEventListener('offline', () => {
+            offlineBanner.classList.add('show');
+        });
+
+        // Check initial state
+        if (!navigator.onLine) {
+            offlineBanner.classList.add('show');
+        }
+
+        // Service Worker Registration (for offline support)
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                self.addEventListener('install', e => {
+                    e.waitUntil(
+                        caches.open('iglesia-v1').then(cache => {
+                            return cache.addAll([
+                                '/',
+                                // Add other critical assets
+                            ]);
+                        })
+                    );
+                });
+                
+                self.addEventListener('fetch', e => {
+                    e.respondWith(
+                        caches.match(e.request).then(response => {
+                            return response || fetch(e.request);
+                        })
+                    );
+                });
+            `;
+            
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            
+            navigator.serviceWorker.register(swUrl).catch(err => {
+                console.log('SW registration failed:', err);
+            });
+        }
+
+        // Current Year in Footer
+        document.querySelector('.footer-bottom p').innerHTML = 
+            `© ${new Date().getFullYear()} Tercera Iglesia Bautista de Santiago de Cuba. Todos los derechos reservados.`;
+
+        // Add subtle parallax to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.backgroundPositionY = `${scrolled * 0.5}px`;
+            }
+        });
+    </script>
+</body>
+</html>
